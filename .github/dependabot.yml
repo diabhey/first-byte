@@ -5,7 +5,7 @@ updates:
       - /
       - /sections/04-ship-it
     schedule:
-      interval: weekly
+      interval: monthly
     groups:
       python-runtime:
         patterns: ['*']
