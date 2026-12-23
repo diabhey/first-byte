@@ -42,7 +42,7 @@ Copy `.env.example` → `.env` for local credentials. Do not invent or commit se
 
 ## Validated SDK baseline
 
-The final November 2026 refresh upgrades the course to **LiveKit Agents 1.8.12**, matching Silero, and **Moss 1.24** in the root and deployable project. Use the committed lockfiles for reproducible classroom installs.
+The course runs on **LiveKit Agents 1.8.12**, the matching Silero plugin, and **Moss 1.24** in the root and deployable project (validated November 2026). Use the committed lockfiles for reproducible classroom installs.
 
 - Keep matching LiveKit framework/plugin versions. Revalidate both projects after upgrades.
 - Use `AgentServer` and `@server.rtc_session()` in source. The validated instructor CLI is 2.19.4. Prefer `lk agent console sections/<dir>/agent.py` for local voice testing: it talks directly to the laptop microphone and speakers without a browser or LiveKit room. Use `--text` as the audio-free fallback. Reserve `lk agent dev` plus Agent Console for an explicit room/deployment test.
@@ -50,7 +50,7 @@ The final November 2026 refresh upgrades the course to **LiveKit Agents 1.8.12**
 - Keep preemptive generation enabled for the Production UX comparison. Disable it in the grounded sections because `on_user_turn_completed` changes the chat context; otherwise speculative output is discarded and regenerated.
 - Current observability uses `conversation_item_added` and `ChatMessage.metrics` for turn timing, `session_usage_updated` for cumulative model usage, and `ctx.add_shutdown_callback` for the final summary. The usage summary includes end-of-turn and interruption requests as well as LLM/STT/TTS use. Do not reintroduce deprecated `metrics_collected` or `metrics.UsageCollector`.
 - The LLM is configured through `LLM_MODEL`; keep the same documented default across all standalone sections and the deployment project.
-- The old text-turn-detector plugin and the `transformers<5` and `onnxruntime<1.26` caps belonged to the 1.3.x baseline and have been removed. Current ONNX Runtime wheels support macOS 14+ on Apple Silicon. Moss's current native wheels require a supported platform; Intel Macs need a Linux x86_64 environment.
+- Do not add the text-turn-detector plugin or version caps on `transformers` or `onnxruntime`. Current ONNX Runtime wheels support macOS 14+ on Apple Silicon. Moss's current native wheels require a supported platform; Intel Macs need a Linux x86_64 environment.
 - Python 3.13 is the classroom recommendation; the project supports 3.11–3.14.
 - `sections/04-ship-it/` remains self-contained with its own `pyproject.toml`, `uv.lock`, Dockerfile, and `.dockerignore`. Keep the Dockerfile on Debian Trixie for native-wheel compatibility. Build for `linux/amd64` when validating on Apple Silicon.
 
